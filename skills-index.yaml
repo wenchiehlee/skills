@@ -4,14 +4,14 @@ skills:
 - name: skill-agent-mission-coordinator
   group: common
   path: common/skill-agent-mission-coordinator
-  version: 1.0.0
+  version: 1.0.1
   description: Human-approved AI agent mission planning, task binding, approval cards,
     dispatch, monitoring, verification and safe closure across devices and providers.
   category: agent-orchestration
   platforms: []
   maintainer: wenchiehlee
   source: https://github.com/ZhongZheng782/Llm-Cli-APIServer
-  repo_count: 0
+  repo_count: 1
   updated_at: '2026-12-01'
   revised_at: '2026-12-01'
 - name: skill-amplitude-monitor
