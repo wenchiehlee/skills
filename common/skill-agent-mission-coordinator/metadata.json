@@ -2,7 +2,7 @@
   "name": "skill-agent-mission-coordinator",
   "description": "Human-approved AI agent mission planning, task binding, approval cards, dispatch, monitoring, verification and safe closure across devices and providers.",
   "category": "agent-orchestration",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "maintainer": "wenchiehlee",
   "source": "https://github.com/ZhongZheng782/Llm-Cli-APIServer",
   "updated_at": "2026-12-01",
@@ -17,6 +17,11 @@
       "repo": "wenchiehlee/skills",
       "role": "registry",
       "local_path": "github.com/skills/common/skill-agent-mission-coordinator"
+    },
+    {
+      "repo": "ZhongZheng782/Llm-Cli-APIServer",
+      "role": "consumer",
+      "local_path": "github.com/Llm-Cli-APIServer/skills/skill-agent-mission-coordinator"
     }
   ]
 }
