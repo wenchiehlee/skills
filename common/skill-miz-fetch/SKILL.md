@@ -155,7 +155,14 @@ python skills/skill-mlx-api-client-ocr/scripts/ocr_resilient_runner.py \
 
 先看 PDF 內的圖像形態：掃描版常見每頁一張全頁點陣圖，並沒有可直接抽出的獨立插圖；文字型 PDF 則可能含封面、圖表或其他嵌入影像。Mac-mini OCR 可接受 PDF/JPG/PNG 並回傳辨識文字，但不會把圖片存進書籍的 `images/`。因此「OCR 已完成」不代表圖片已輸出。此 repository 的 OCR 技能路徑是 `skills/skill-mlx-api-client-ocr/SKILL.md`（不是 `skills/mac-mini-ocr/SKILL.md`）。
 
-使用 `PyMuPDF` 把封面、目錄或實際包含圖表/插圖的 PDF 頁面渲染成 JPG；腳本預設只輸出指定頁面，避免把數百張整頁掃描圖全部複製進 Git：
+使用 `PyMuPDF` 把封面、目錄或實際包含圖表/插圖的 PDF 頁面渲染成 JPG。請用執行腳本的同一個 Python 安裝依賴：
+
+```bash
+python -m pip install PyMuPDF
+python skills/skill-miz-fetch/scripts/render_pdf_pages_to_jpg.py --help
+```
+
+腳本預設只輸出指定頁面，避免把數百張整頁掃描圖全部複製進 Git：
 
 ```bash
 python skills/skill-miz-fetch/scripts/render_pdf_pages_to_jpg.py \

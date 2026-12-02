@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 
@@ -47,7 +48,7 @@ def main() -> None:
         try:
             import fitz as pymupdf
         except ImportError as exc:
-            parser.error("PyMuPDF is required; install it with: pip install PyMuPDF")
+            parser.error(f"PyMuPDF is unavailable to {sys.executable}; install it for this Python with: {sys.executable} -m pip install PyMuPDF")
 
     try:
         document = pymupdf.open(args.pdf)

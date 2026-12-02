@@ -7,7 +7,7 @@ description: 使用自建在 Mac-mini 上的 OCR API 服務，將 PDF 或圖片�
 
 | 項目 | 內容 |
 | :--- | :--- |
-| 版本 | 1.8.3（詳見 `metadata.json`） |
+| 版本 | 1.8.4（詳見 `metadata.json`） |
 | 來源 | https://github.com/wenchiehlee/FamilyHealthyCheck |
 | 登錄庫 | https://github.com/wenchiehlee/skills （`common/skill-mlx-api-client-ocr`） |
 | 維護者 | wenchiehlee |
@@ -45,12 +45,12 @@ skill-mlx-api-client-ocr/
 ### 1. 安裝 Python 套件依賴
 在專案中執行以下命令安裝必備套件：
 ```bash
-pip install requests python-dotenv pypdf PyMuPDF
+python -m pip install requests python-dotenv pypdf PyMuPDF
 ```
 
 若需轉錄 HEIC 圖片（如 iPhone 拍攝的政府文件、稅務資料照片），額外安裝：
 ```bash
-pip install pillow-heif
+python -m pip install pillow-heif
 ```
 
 （`pypdf` 供離線退援模式使用；若只用線上 OCR 可省略。）
