@@ -1,13 +1,13 @@
 ---
 name: skill-llm-api-server
-description: 在 Synology NAS Docker 容器中運行的 LLM CLI 與 MCP 橋接伺服器，將 OpenAI codex-cli（ChatGPT Pro）、Google Antigravity CLI（agy）與 OpenAI Secure MCP Tunnel 封裝為 HTTP API 與安全通道，提供 /exec、/gemini/exec、/gemini/models、/tunnel/status 端點，供 llm 客戶端與 ChatGPT 遠端呼叫。
+description: 在 Synology NAS Docker 容器中運行的 LLM CLI 與 MCP 橋接伺服器，將 OpenAI codex-cli（ChatGPT Pro）、Google Antigravity CLI（agy）與 OpenAI Secure MCP Tunnel 封裝為 HTTP API 與安全通道，提供 /exec、/gemini/exec、/gemini/models、/tunnel/status 端點，並透過受限 internal Docker network 存取 Chromium CDP，供 llm 客戶端與 ChatGPT 遠端呼叫。
 ---
 
 # LLM CLI API Server 技能 (skill-llm-api-server)
 
 | 項目 | 內容 |
 | :--- | :--- |
-| 版本 | 1.3.0（詳見 `metadata.json`） |
+| 版本 | 1.3.5（詳見 `metadata.json`） |
 | 來源 | https://github.com/ZhongZheng782/Llm-Cli-APIServer |
 | 登錄庫 | https://github.com/wenchiehlee/skills （`common/skill-llm-api-server`） |
 | 維護者 | wenchiehlee |
@@ -97,6 +97,7 @@ Docker/部署相關檔案（`Dockerfile`、`docker-compose.yml`、`entrypoint.sh
 | `OPENAI_TUNNEL_ID` | 可選 | — | OpenAI Secure Tunnel ID（格式如 `tunnel_...`），供 ChatGPT 辨識通道 |
 | `OPENAI_TUNNEL_RUNTIME_KEY` | 可選 | — | OpenAI Platform 建立之 Runtime API Key，供 `tunnel-client` 登入 Control Plane |
 | `UPTIMEROBOT_API_KEY` | 可選 | — | 外部監測用（非程式碼直接使用） |
+| `CHROMIUM_CDP_URL` | 可選 | `http://chromium:9224` | 只在核准的 `cdp-clients` internal Docker network 使用；Chromium 控制權僅授予本服務與 Analyzer runner，不使用 LAN/Tailscale 探測。 |
 
 `.env` 範例：
 ```env

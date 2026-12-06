@@ -18,7 +18,7 @@ description: 中華電信 D-Link DSL-6740C 數據機/路由器 (192.168.1.2) 配
 | **ISP 住宅連接埠限制處置** | 80/443 入站封鎖繞過 | 明確 CHT 住宅線路封鎖 80/443 之限制，指導 DDNS 走 8443 / 8080 自訂轉發 |
 | **直連設備網路維護** | LAN 實體介面指引 | 維護直連數據機 LAN 埠之設備（如 Raspberry Pi 5 `eth0: 192.168.1.102`） |
 | **數據機連通性探測** | Web 介面診斷 (`dsl6740c_probe.py`) | 檢測 Web 管理介面 (Port 80) 回應性與上游閘道健康度 |
-| **無頭瀏覽器自動化配置 (CDP)** | Chromium Docker + CDP (`dsl6740c_cdp.py`) | 透過 NAS 上運行的 Chromium 容器 (Port 9222) 經由 CDP 遠端自動化操控數據機 Web、登入與 DMZ 設置 |
+| **無頭瀏覽器自動化配置 (CDP)** | Chromium Docker + CDP (`dsl6740c_cdp.py`) | 透過專用 internal Docker network 上的 Chromium 服務 `chromium:9224` 操控數據機 Web、登入與 DMZ 設置 |
 
 ---
 
@@ -74,7 +74,7 @@ python scripts/dsl6740c_probe.py
 ```
 
 ### 2. Chromium Docker + CDP 瀏覽器自動化 (`scripts/dsl6740c_cdp.py`)
-比照 `Python-Actions.GoodInfo.Analyzer` 之架構，直接連線至 NAS 上運行的 `CHROMIUM` 容器 (Port 9222) 之 Chrome DevTools Protocol (CDP)：
+比照 `Python-Actions.GoodInfo.Analyzer` 之架構，透過專用 internal Docker network 連到 `http://chromium:9224`；本機開發可用 `http://127.0.0.1:9222`。程式拒絕任意 LAN/Tailscale CDP 位址：
 
 ```bash
 # 檢查 DSL-6740C 首頁與登入表單狀態
@@ -86,6 +86,8 @@ python scripts/dsl6740c_cdp.py screenshot --screenshot dsl6740c.png
 # 自動化登入並檢驗 DMZ 狀態
 python scripts/dsl6740c_cdp.py login --username cht --password <MODEM_PASSWORD>
 ```
+
+> **共用端點規則**：命令列 `--cdp` 優先，其次 `CHROMIUM_CDP_URL`；未設定時只連本機 `http://127.0.0.1:9222`。容器客戶端設 `CHROMIUM_CDP_URL=http://chromium:9224`，且只能加入核准的 `cdp-clients` internal Docker network。程式不會掃描 LAN、Tailscale 或其他網段。
 
 > [!IMPORTANT]
 > **NAS 存取 192.168.1.2 路由必要條件**：  

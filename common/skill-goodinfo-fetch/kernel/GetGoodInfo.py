@@ -613,11 +613,28 @@ def verify_monthly_revenue_freshness(file_path, stock_id):
         print(f"   ⚠️ 進行月營收新鮮度驗證時發生錯誤: {e}")
         return True
 
+def validate_goodinfo_cdp_url(endpoint):
+    parsed = urlparse(endpoint)
+    if parsed.scheme != "http" or not parsed.hostname:
+        raise ValueError("CHROMIUM_CDP_URL must be an HTTP origin")
+    if parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path not in {"", "/"}:
+        raise ValueError("CHROMIUM_CDP_URL must not contain credentials, query, fragment, or path")
+    host = parsed.hostname.lower()
+    try:
+        port = parsed.port or 80
+    except ValueError as exc:
+        raise ValueError("CHROMIUM_CDP_URL has an invalid port") from exc
+    if not ((host in {"127.0.0.1", "localhost"} and port == 9222) or (host == "chromium" and port == 9224)):
+        raise ValueError("Only loopback :9222 or Docker internal service chromium:9224 is allowed")
+    return endpoint.rstrip("/")
+
+
 def cdp_download_xls(stock_id, data_type_code, cdp_url):
     """
     Download GoodInfo XLS by connecting to a real desktop Chromium instance via CDP.
     This effectively bypasses Cloudflare anti-bot bot-detection challenges.
     """
+    cdp_url = validate_goodinfo_cdp_url(cdp_url)
     import asyncio
 
     async def _async_cdp_download():
@@ -720,27 +737,31 @@ def cdp_download_xls(stock_id, data_type_code, cdp_url):
 
 
 def selenium_download_xls_improved(stock_id, data_type_code):
-    # Check if remote CDP URL is configured or available
-    cdp_url = os.getenv("GOODINFO_CDP_URL", "http://192.168.31.101:9222")
+    # Only local development or the explicitly authorized Docker service may use CDP.
+    cdp_url = os.getenv("CHROMIUM_CDP_URL", "http://127.0.0.1:9222")
     use_cdp = os.getenv("GOODINFO_USE_CDP", "auto").lower()
 
     if use_cdp in ("1", "true", "yes", "always"):
-        print(f"🚀 強制啟用 CDP 模式: {cdp_url}")
+        cdp_url = validate_goodinfo_cdp_url(cdp_url)
+        print("🚀 強制啟用已核准的 CDP endpoint")
         success = cdp_download_xls(stock_id, data_type_code, cdp_url)
     elif use_cdp == "auto":
-        # First test if CDP port is open and responsive
-        cdp_responsive = False
         try:
-            import urllib.request
-            req = urllib.request.Request(f"{cdp_url.rstrip('/')}/json/version")
-            with urllib.request.urlopen(req, timeout=1.5) as res:
-                if res.status == 200:
-                    cdp_responsive = True
-        except Exception:
-            cdp_responsive = False
+            cdp_url = validate_goodinfo_cdp_url(cdp_url)
+        except ValueError:
+            cdp_url = None
+        cdp_responsive = False
+        if cdp_url:
+            try:
+                import urllib.request
+                req = urllib.request.Request(f"{cdp_url}/json/version")
+                with urllib.request.urlopen(req, timeout=1.5) as res:
+                    cdp_responsive = res.status == 200
+            except Exception:
+                cdp_responsive = False
 
         if cdp_responsive:
-            print(f"🚀 偵測到可用之 Chromium CDP ({cdp_url})，優先使用真實 Chromium 桌面繞過 Cloudflare")
+            print("🚀 偵測到可用之核准 Chromium CDP，優先使用遠端瀏覽器")
             success = cdp_download_xls(stock_id, data_type_code, cdp_url)
             if not success:
                 print("⚠️ CDP 模式下載未成功，嘗試回退至本機 Selenium 模式...")

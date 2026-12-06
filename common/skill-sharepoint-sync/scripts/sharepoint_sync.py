@@ -406,7 +406,6 @@ def cmd_edge(args: argparse.Namespace) -> None:
             print(f"✓ CDP 遠端偵錯埠 (127.0.0.1:{port}) 連線正常")
             print(f"  瀏覽器版本 : {ver.get('Browser')}")
             print(f"  通訊協定   : {ver.get('Protocol-Version')}")
-            print(f"  WebSocket  : {ver.get('webSocketDebuggerUrl')}")
             targets = get_cdp_targets(port)
             print(f"  目前分頁數 : {len(targets)}")
             for t in targets[:5]:
@@ -430,7 +429,6 @@ def cmd_edge(args: argparse.Namespace) -> None:
         if tab:
             print(f"✓ 已透過 CDP 開啟分頁: {share_url}")
             print(f"  分頁 ID    : {tab.get('id')}")
-            print(f"  WebSocket  : {tab.get('webSocketDebuggerUrl')}")
             target_ws = tab.get("webSocketDebuggerUrl")
     else:
         # 未監聽，需啟動 Edge
@@ -483,7 +481,6 @@ def cmd_edge(args: argparse.Namespace) -> None:
                 connected = True
                 print(f"✓ Edge 已就緒且 CDP 監聽中（127.0.0.1:{port}）")
                 print(f"  瀏覽器版本 : {ver.get('Browser')}")
-                print(f"  WebSocket  : {ver.get('webSocketDebuggerUrl')}")
                 break
 
         if not connected:

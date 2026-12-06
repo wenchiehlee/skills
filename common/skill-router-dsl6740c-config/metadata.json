@@ -1,16 +1,16 @@
 {
   "name": "skill-router-dsl6740c-config",
-  "description": "中華電信 D-Link DSL-6740C 數據機/路由器 (192.168.1.2) 配置與維護技能。涵蓋 DMZ 轉發至次級路由器 (192.168.1.101)、PPPoE 公網 IP 監控、ISP 80/443 入站封鎖規避、直連設備維護 (如樹莓派 eth0) 與 Web 管理介面探測。",
+  "description": "中華電信 D-Link DSL-6740C 數據機/路由器 (192.168.1.2) 配置與維護技能。涵蓋 DMZ 轉發至次級路由器 (192.168.1.101)、PPPoE 公網 IP 監控、ISP 80/443 入站封鎖規避、直連設備維護 (如樹莓派 eth0)、Web 管理介面探測，以及受限 Chromium CDP 連線。",
   "category": "server-infrastructure",
   "platforms": [
     "embedded-linux",
     "web"
   ],
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "wenchiehlee",
   "maintainer": "wenchiehlee",
   "source": "https://github.com/wenchiehlee/wenchiehlee.quickconnect.to",
-  "updated_at": "2026-11-06",
+  "updated_at": "2026-12-06",
   "license": "MIT",
   "tags": [
     "router",
@@ -20,7 +20,9 @@
     "dmz",
     "pppoe",
     "network",
-    "infrastructure"
+    "infrastructure",
+    "cdp",
+    "chromium"
   ],
   "compatibility": {
     "python": ">=3.9"

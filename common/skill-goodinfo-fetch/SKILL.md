@@ -72,13 +72,13 @@ python scripts/goodinfo_pipeline.py status
 
 依段落不同，需要目前所在 repo 既有的 `requirements.txt`（`pandas`、`requests`、`beautifulsoup4`、`selenium` / `undetected-chromedriver`、`webdriver-manager`、`playwright`，③ 另需 `google-genai`、`python-dotenv`）。本 wrapper 本身除 Python 標準函式庫外無額外依賴。
 
-## 混合式 CDP 管線架構 (Hybrid In-Memory CDP Pipeline — v1.4.0)
+## 混合式 CDP 管線架構 (Hybrid In-Memory CDP Pipeline — v1.4.2)
 
 為解決 **「住宅 IP 防禦 (抗 Cloudflare 封鎖)」** 與 **「NAS 實體儲存空間有限 (免硬碟磨損與 I/O 負載)」** 的矛盾需求，GoodInfo 管線支援官方認證之**兩階段混合工作流程（Hybrid Two-Stage Pipeline）**，並於 v1.4.0 達成 100% 零中介 XLS 依賴與冪等內容更新：
 
 ```
 [階段 1: Synology NAS (Self-Hosted Runner)]
-  ├── 住宅 IP 連線 CHROMIUM CDP (Port 9222)
+  ├── 透過專用 internal Docker network 連線 CHROMIUM CDP (chromium:9224)
   ├── 智能分頁重用 (Smart Tab Reuse) 與源站重試 (Retry 522/523)
   ├── 純記憶體抽取與 RAM Disk (/dev/shm) 打包（0 Byte NAS 實體磁碟 I/O）
   ├── 擷取當下純記憶體注入 CST download_timestamp
@@ -97,7 +97,7 @@ python scripts/goodinfo_pipeline.py status
 1. **NAS 零磁碟負擔 (100% 0 Disk I/O)**：NAS Runner 全程在 `/dev/shm` 記憶體中執行與打包，不消耗 NAS SSD/HDD 壽命。
 2. **徹底移除中介 XLS 檔案**：完全擺脫 2,000+ 個 `.xls` 實體檔案與目錄負擔，直接由 HTML Table 轉出標準 CSV。
 3. **冪等更新與 Git 乾淨狀態**：自動比較舊版 CSV 內容（保持股票代碼前導零 string 格式），僅在有實質更新時產生 commit。
-4. **高韌性端點自動探索**：自動輪詢 Docker Bridge Gateway (`172.21.0.1:9222`)、LAN IP (`192.168.31.101:9222`) 與 Tailscale IP (`100.110.72.104:9222`)。
+4. **共用 CDP 端點規則**：命令列端點優先，其次共用環境變數 `CHROMIUM_CDP_URL`；未設定時只連本機 `http://127.0.0.1:9222`。授權容器設為 `http://chromium:9224` 並加入 `cdp-clients` internal Docker network。程式不會掃描 Docker gateway、LAN 或 Tailscale 位址。
 
 ## 注意事項
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 DSL-6740C Modem Browser Automation via Chromium Docker + CDP
-Connects to Chromium Container on NAS (Port 9222) using Chrome DevTools Protocol (CDP),
+Connects to loopback Chromium or authorized Docker service chromium:9224 using CDP,
 to automate inspection and configuration of CHT D-Link DSL-6740C (192.168.1.2).
 """
 
@@ -10,19 +10,26 @@ import os
 import sys
 import time
 from typing import Optional
+from urllib.parse import urlsplit
 
 if sys.stdout and hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 
-DEFAULT_CDP_CANDIDATES = [
-    os.environ.get("CHROMIUM_CDP_URL"),
-    os.environ.get("GOODINFO_CDP_URL"),
-    "http://192.168.31.101:9222",
-    "http://100.110.72.104:9222",
-    "http://127.0.0.1:9222",
-    "http://172.21.0.1:9222",
-]
+def validate_cdp_url(endpoint: str) -> str:
+    parsed = urlsplit(endpoint)
+    if parsed.scheme != "http" or not parsed.hostname:
+        raise ValueError("CDP URL must be an HTTP origin")
+    if parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path not in {"", "/"}:
+        raise ValueError("CDP URL must not contain credentials, query, fragment, or path")
+    host = parsed.hostname.lower()
+    try:
+        port = parsed.port or 80
+    except ValueError as exc:
+        raise ValueError("CDP URL has an invalid port") from exc
+    if not ((host in {"127.0.0.1", "localhost"} and port == 9222) or (host == "chromium" and port == 9224)):
+        raise ValueError("Only loopback :9222 or Docker internal service chromium:9224 is allowed")
+    return f"http://{host}:{port}"
 
 
 class DSL6740CCDPController:
@@ -31,20 +38,12 @@ class DSL6740CCDPController:
         self.cdp_url = cdp_url
 
     def get_cdp_endpoint(self) -> str:
-        if self.cdp_url:
-            return self.cdp_url
-        candidates = [c for c in DEFAULT_CDP_CANDIDATES if c]
-        import urllib.request
-        for c in candidates:
-            try:
-                req = urllib.request.Request(f"{c}/json/version", headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=1.5) as resp:
-                    if resp.status == 200:
-                        return c
-            except Exception:
-                pass
-        return "http://192.168.31.101:9222"
-
+        endpoint = (
+            self.cdp_url
+            or os.environ.get("CHROMIUM_CDP_URL")
+            or "http://127.0.0.1:9222"
+        )
+        return validate_cdp_url(endpoint)
     def inspect_page(self, screenshot_path: Optional[str] = None, keep_open: bool = False) -> dict:
         from playwright.sync_api import sync_playwright
 
@@ -70,7 +69,6 @@ class DSL6740CCDPController:
                 "title": title,
                 "url": current_url,
                 "has_login_field": has_login,
-                "endpoint": endpoint,
             }
 
             if screenshot_path:
@@ -89,7 +87,7 @@ class DSL6740CCDPController:
         from playwright.sync_api import sync_playwright
 
         endpoint = self.get_cdp_endpoint()
-        print(f"🌐 [CDP] 連線至 Chromium 端點: {endpoint}")
+        print("🌐 [CDP] 連線至設定的 Chromium endpoint")
 
         with sync_playwright() as p:
             browser = p.chromium.connect_over_cdp(endpoint, timeout=5000)
@@ -123,7 +121,7 @@ def main():
     parser = argparse.ArgumentParser(description="DSL-6740C Modem Browser Automation via Chromium Docker + CDP")
     parser.add_argument("action", choices=["inspect", "screenshot", "login"], help="Action to perform")
     parser.add_argument("--url", default="http://192.168.1.2", help="Target DSL-6740C URL")
-    parser.add_argument("--cdp", default=None, help="Chromium CDP URL (default: auto-discover 192.168.31.101:9222)")
+    parser.add_argument("--cdp", default=None, help="Override CDP; defaults to CHROMIUM_CDP_URL or local loopback :9222")
     parser.add_argument("--screenshot", default="dsl6740c_dashboard.png", help="Path to save screenshot")
     parser.add_argument("--keep-open", action="store_true", help="Keep tab open in browser GUI for interactive viewing")
     parser.add_argument("--username", default="cht", help="Modem username (default: cht)")
