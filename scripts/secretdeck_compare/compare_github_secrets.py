@@ -224,8 +224,13 @@ def compare(device, bundle, repository, expected_names):
                 except (OSError, subprocess.SubprocessError):
                     continue
                 output = proc.stdout.decode("ascii", errors="ignore").strip()
-                if proc.returncode == 0 and output in ("MATCH", "MISMATCH", "MISSING"):
-                    results[name] = output
+                if proc.returncode == 0:
+                    if output == "MATCH":
+                        results[name] = "MATCH"
+                    elif output == "MISMATCH":
+                        results[name] = "MISMATCH"
+                    elif output == "MISSING":
+                        results[name] = "MISSING"
     except Denied as exc:
         reason = str(exc)
     except OSError:
