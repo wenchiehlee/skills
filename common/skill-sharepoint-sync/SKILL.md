@@ -97,7 +97,7 @@ description: Access a single SharePoint file through an approved Microsoft Graph
 
 2. 由使用者直接在瀏覽器完成登入與 MFA。不得請使用者把密碼、MFA 驗證碼
    或瀏覽器 token 貼到對話中。
-3. 使用 SharePoint 頁面提供的 **Download** 功能。若已啟用 CDP，自動化工具可連線至 `http://127.0.0.1:9222` 進行合規的頁面導覽與下載觸發；若未啟用或無法連線，請使用者自行下載並提供本機檔案；不要宣稱已下載，除非已確認檔案實際存在。
+3. 使用 SharePoint 頁面提供的 **Download** 功能。此技能啟動或檢查的是本機 Edge，CDP 只連 `http://127.0.0.1:9222`，不讀取 `CHROMIUM_CDP_URL`，也不連線 NAS 或 Docker 共用 Chromium。若 CDP 未啟用或無法連線，請使用者自行下載並提供本機檔案；不要宣稱已下載，除非已確認檔案實際存在。
 
 瀏覽器 fallback 只使用瀏覽器正常提供的已登入頁面與下載操作；它不會為
 Graph 腳本建立 token cache，也不會讀取或匯出瀏覽器憑證。若 Graph API
@@ -213,7 +213,7 @@ python scripts/sharepoint_sync.py edge --url "https://barcozone.sharepoint.com/:
 
 ## 未來可擴充方向（視需求而定）
 
-v1.3.0 支援單一檔案的 Graph 讀寫，以及在企業 SSO / 裝置合規政策下，透過組織核准的 Microsoft Edge 啟用 CDP（遠端偵錯埠 9222）進行自動化導覽與檔案下載。若後續出現以下需求，再依當時情境決定是否升版：
+v1.3.1 支援單一檔案的 Graph 讀寫，以及在企業 SSO / 裝置合規政策下，透過組織核准的本機 Microsoft Edge 啟用 loopback-only CDP（遠端偵錯埠 9222）進行自動化導覽與檔案下載。若後續出現以下需求，再依當時情境決定是否升版：
 
 - 批次處理多個分享連結或整個資料夾
 - SharePoint List（清單）資料的讀寫，而非檔案

@@ -17,7 +17,7 @@ description: 小米路由器 (MiWiFi / 192.168.31.1) 網路閘道配置與維護
 | **DHCP 靜態租約管理** | 區域網路靜態 IP 綁定 | 確保 NAS、樹莓派、Mac mini 等關鍵伺服器之 MAC 綁定固定 IP |
 | **避開 HTTP ALG 攔截** | 協定與安全繞過指引 | 解決 MiWiFi 對 8080 之 HTTPS 流量攔截，確保外網 HTTPS 一致走 8443 埠 |
 | **閘道連通度與健康度探測** | 網關狀態診斷 (`miwifi_probe.py`) | 檢測 Web 介面 (Port 80)、上游連通度與外部公網連通狀態 |
-| **無頭瀏覽器自動化配置 (CDP)** | Chromium Docker + CDP (`miwifi_cdp.py`) | 透過 NAS 上執行的 Chromium 容器 (Port 9222) 經由 CDP 遠端自動化操控路由器 Web、登入與截圖 |
+| **無頭瀏覽器自動化配置 (CDP)** | Chromium Docker + CDP (`miwifi_cdp.py`) | 透過專用 internal Docker network 上的 Chromium 服務 `chromium:9224` 操控路由器 Web、登入與截圖 |
 
 ---
 
@@ -85,7 +85,7 @@ python scripts/miwifi_probe.py
 ```
 
 ### 2. Chromium Docker + CDP 瀏覽器自動化 (`scripts/miwifi_cdp.py`)
-比照 `Python-Actions.GoodInfo.Analyzer` 之純記憶體/遠端無頭瀏覽器架構，直接掛接 NAS 上運行的 `CHROMIUM` 容器 (Port 9222) 之 Chrome DevTools Protocol (CDP)：
+比照 `Python-Actions.GoodInfo.Analyzer` 的架構，透過核准的 CDP endpoint 操控 Chromium：
 
 ```bash
 # 檢查 MiWiFi Web 首頁狀態與當前網址
@@ -97,5 +97,5 @@ python scripts/miwifi_cdp.py screenshot --screenshot miwifi.png
 # 自動化登入並檢驗連接埠轉發
 python scripts/miwifi_cdp.py login --password <ROUTER_PASSWORD>
 ```
-- **端點自動探索順序**：`$CHROMIUM_CDP_URL` → `192.168.31.101:9222` → `100.110.72.104:9222` → `127.0.0.1:9222`。
+- **共用端點規則**：命令列 `--cdp` 優先，其次 `CHROMIUM_CDP_URL`；未設定時只連本機 `http://127.0.0.1:9222`。容器客戶端設 `CHROMIUM_CDP_URL=http://chromium:9224`，並且必須加入核准的 `cdp-clients` internal Docker network。程式不會掃描 LAN、Tailscale 或其他網段。
 - **免本地安裝肥大瀏覽器**：完全複用 NAS 現有 `CHROMIUM` 容器資源，零硬碟額外 I/O。

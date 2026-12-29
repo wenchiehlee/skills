@@ -7,6 +7,12 @@ description: 跨平台容器管理與遠端協調技能。以 Synology NAS Conta
 
 本技能提供跨多平台（首要平台為 Synology NAS Container Manager，並擴展至 Mac mini、Raspberry Pi 等設備）的容器生命週期管理、遠端協調規範、GitOps 同步機制與健康度監控。
 
+## Chromium CDP network policy
+
+- 共用 Chromium CDP 只透過外部建立的 `cdp-clients` internal Docker network 提供；不發布 CDP host port，也不允許 LAN、Tailscale 或 Docker gateway 自動探索。
+- 容器 client 使用 `CHROMIUM_CDP_URL=http://chromium:9224`；本機工具只使用 `http://127.0.0.1:9222`。CLI 的 `--cdp` 參數可覆寫環境變數，但程式仍只接受這兩種端點。
+- 目前只有 Chromium、Llm-Cli-APIServer 和 Analyzer runner 加入該網路。新增 client 只需調整 Compose 網路成員資格，不需重建 Chromium image；不可自行把其他容器加進網路。
+
 ---
 
 ## 任務入口與工作流程

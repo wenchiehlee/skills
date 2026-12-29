@@ -1,17 +1,17 @@
 {
   "name": "skill-router-miwifi-config",
-  "description": "小米路由器 (MiWiFi / 192.168.31.1) 網路閘道配置與維護技能。涵蓋端口轉發 (Port Forwarding: 8080/8443)、靜態 DHCP 租約綁定、Double NAT 穿透、HTTP ALG 避讓以及網關健康度探測。",
+  "description": "小米路由器 (MiWiFi / 192.168.31.1) 網路閘道配置與維護技能。涵蓋端口轉發 (Port Forwarding: 8080/8443)、靜態 DHCP 租約綁定、Double NAT 穿透、HTTP ALG 避讓、網關健康度探測，以及受限 Chromium CDP 連線。",
   "category": "server-infrastructure",
   "platforms": [
     "openwrt",
     "embedded-linux",
     "web"
   ],
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "wenchiehlee",
   "maintainer": "wenchiehlee",
   "source": "https://github.com/wenchiehlee/wenchiehlee.quickconnect.to",
-  "updated_at": "2026-11-06",
+  "updated_at": "2026-12-06",
   "license": "MIT",
   "tags": [
     "router",
@@ -20,7 +20,9 @@
     "port-forwarding",
     "nat",
     "network",
-    "infrastructure"
+    "infrastructure",
+    "cdp",
+    "chromium"
   ],
   "compatibility": {
     "python": ">=3.9"

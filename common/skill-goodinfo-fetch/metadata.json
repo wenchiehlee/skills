@@ -1,11 +1,11 @@
 {
   "name": "skill-goodinfo-fetch",
-  "description": "Unified dispatcher across the GoodInfo.tw data pipeline: download raw XLS (Python-Actions.GoodInfo), convert to CSV via stage1 extraction (Python-Actions.GoodInfo.Analyzer), and enrich company-level metadata (Python-Actions.GoodInfo.CompanyInfo).",
+  "description": "Unified dispatcher across the GoodInfo.tw data pipeline: download raw XLS (Python-Actions.GoodInfo), convert to CSV via stage1 extraction (Python-Actions.GoodInfo.Analyzer), and enrich company-level metadata (Python-Actions.GoodInfo.CompanyInfo). Shared Chromium clients use CHROMIUM_CDP_URL and only loopback or the internal chromium:9224 service.",
   "category": "finance-data",
-  "version": "1.4.0",
+  "version": "1.4.2",
   "maintainer": "wenchiehlee",
   "source": "https://github.com/wenchiehlee-investment/Python-Actions.GoodInfo.Analyzer",
-  "updated_at": "2026-10-12",
+  "updated_at": "2026-12-06",
   "registry": "https://github.com/wenchiehlee/skills/tree/main/common/skill-goodinfo-fetch",
   "files": [
     "metadata.json",
