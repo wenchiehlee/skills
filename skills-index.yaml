@@ -1,5 +1,5 @@
 # 本檔案由 scripts/generate_skills_index.py 自動產生，請勿手動編輯。
-generated_at: '2026-12-30'
+generated_at: '2026-12-29'
 skills:
 - name: skill-agent-mission-coordinator
   group: common
@@ -265,7 +265,7 @@ skills:
   source: https://github.com/ZhongZheng782/wenchiehlee.quickconnect.to-Container.Manager
   repo_count: 5
   updated_at: '2026-12-06'
-  revised_at: '2026-11-06'
+  revised_at: '2026-12-30'
 - name: skill-docker-security-coach
   group: common
   path: common/skill-docker-security-coach
@@ -340,7 +340,7 @@ skills:
   source: https://github.com/wenchiehlee-money/Facebook.Fetch
   repo_count: 1
   updated_at: '2026-12-06'
-  revised_at: '2026-12-29'
+  revised_at: '2026-12-30'
 - name: skill-finmind-fetch
   group: common
   path: common/skill-finmind-fetch
@@ -369,7 +369,7 @@ skills:
   source: https://github.com/wenchiehlee-investment/Python-Actions.GoodInfo.Analyzer
   repo_count: 2
   updated_at: '2026-12-06'
-  revised_at: '2026-10-25'
+  revised_at: '2026-12-30'
 - name: skill-google-alert-fetch
   group: common
   path: common/skill-google-alert-fetch
@@ -484,7 +484,7 @@ skills:
   source: https://github.com/ZhongZheng782/Llm-Cli-APIServer
   repo_count: 1
   updated_at: '2026-12-06'
-  revised_at: '2026-11-07'
+  revised_at: '2026-12-30'
 - name: skill-miz-fetch
   group: common
   path: common/skill-miz-fetch
@@ -595,7 +595,7 @@ skills:
   source: https://github.com/wenchiehlee/wenchiehlee.quickconnect.to
   repo_count: 1
   updated_at: '2026-12-06'
-  revised_at: '2026-11-06'
+  revised_at: '2026-12-30'
 - name: skill-router-miwifi-config
   group: common
   path: common/skill-router-miwifi-config
@@ -611,7 +611,7 @@ skills:
   source: https://github.com/wenchiehlee/wenchiehlee.quickconnect.to
   repo_count: 1
   updated_at: '2026-12-06'
-  revised_at: '2026-11-06'
+  revised_at: '2026-12-30'
 - name: skill-scribd-pdf-fetch
   group: common
   path: common/skill-scribd-pdf-fetch
@@ -641,7 +641,7 @@ skills:
   source: https://learn.microsoft.com/en-us/graph/auth-v2-user
   repo_count: 1
   updated_at: '2026-12-06'
-  revised_at: '2026-10-25'
+  revised_at: '2026-12-30'
 - name: skill-stock-dynamic-valuation-box
   group: common
   path: common/skill-stock-dynamic-valuation-box
