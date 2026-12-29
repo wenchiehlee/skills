@@ -338,7 +338,7 @@ skills:
   source: https://github.com/wenchiehlee-money/Facebook.Fetch
   repo_count: 1
   updated_at: '2026-07-21'
-  revised_at: '2026-10-25'
+  revised_at: '2026-12-29'
 - name: skill-finmind-fetch
   group: common
   path: common/skill-finmind-fetch
