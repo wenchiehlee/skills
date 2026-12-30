@@ -99,7 +99,9 @@ def prompt_for(book: str, item: dict, content: str, part: int, total: int) -> st
 def load_project_env() -> None:
     """Load simple KEY=VALUE entries from the repository .env if unset."""
     import sys as _sys
-    _sys.path.append("/app/projects/Secret-Deck/scripts")
+    from pathlib import Path as _Path
+    _sys.path.extend(str(p / "Secret-Deck" / "scripts")
+                     for p in [*_Path(__file__).resolve().parents, _Path("/app/projects")])
     try:
         from secret_loader import load_from_secret
     except ImportError:

@@ -37,7 +37,9 @@ REPO_ROOT = _find_repo_root(SCRIPT_DIR)
 
 # Load environment variables from .env file
 import sys as _sys
-_sys.path.append("/app/projects/Secret-Deck/scripts")
+from pathlib import Path as _Path
+_sys.path.extend(str(p / "Secret-Deck" / "scripts")
+                 for p in [*_Path(__file__).resolve().parents, _Path("/app/projects")])
 try:
     from secret_loader import load_from_secret
 except ImportError:
