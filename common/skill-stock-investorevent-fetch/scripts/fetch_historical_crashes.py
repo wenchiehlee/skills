@@ -5,6 +5,14 @@ from datetime import datetime
 from dotenv import load_dotenv
 from llm import LLMClient
 
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 load_dotenv(override=True)
 
 OUTPUT_FILE = "raw_event_historical_crashes.csv"

@@ -10,6 +10,14 @@ from dotenv import load_dotenv
 from fetch_to_csv import fetch_data
 from price_cache import cached_price
 from token_env import TokenRotator
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 load_dotenv()
 
 COLUMNS=["stock_code","company_name","月別","當月股價_開盤","當月股價_收盤","當月股價_最高","當月股價_最低","當月股價_漲跌_元","當月股價_漲跌_pct","營業收入_營收_億","營業收入_月增_pct","營業收入_年增_pct","營業收入_累計_億","營業收入_累計年增_pct","合併營業收入_營收_億","合併營業收入_月增_pct","合併營業收入_年增_pct","合併營業收入_累計_億","合併營業收入_累計年增_pct","file_type","source_file","download_success","download_timestamp","process_timestamp","stage1_process_timestamp"]

@@ -62,6 +62,14 @@ LLM_PATH  = WORKSPACE / "llm"
 if str(LLM_PATH) not in sys.path:
     sys.path.insert(0, str(LLM_PATH))
 
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 try:
     from dotenv import load_dotenv
     load_dotenv(LLM_PATH / ".env", override=False)

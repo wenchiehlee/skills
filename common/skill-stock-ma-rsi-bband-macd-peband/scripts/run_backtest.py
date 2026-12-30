@@ -43,6 +43,14 @@ try:
 except Exception:
     pass
 
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 try:
     from dotenv import find_dotenv, load_dotenv
     load_dotenv(dotenv_path=find_dotenv(usecwd=True), override=True)

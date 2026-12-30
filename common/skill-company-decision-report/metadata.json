@@ -2,7 +2,7 @@
   "name": "skill-company-decision-report",
   "description": "生成台股/美股 SVG 投資決策報告（Finguider 卡片 + 營收歷史圖）",
   "category": "finance-strategy",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "maintainer": "wenchiehlee",
   "source": "TAIEX.TW",
   "updated_at": "2026-09-30",

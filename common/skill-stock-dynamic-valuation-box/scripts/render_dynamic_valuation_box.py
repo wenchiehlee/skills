@@ -38,6 +38,14 @@ def _updated_label() -> str:
     updated = datetime.now(ZoneInfo("Asia/Taipei"))
     return updated.strftime("Updated: %Y-%m-%d %H:%M CST") + f" ({CHART_SKILL_VERSION})"
 
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 try:
     # Optional: matches skill-finmind-fetch's convention of reading tokens from
     # a .env file rather than requiring them already exported in the shell.

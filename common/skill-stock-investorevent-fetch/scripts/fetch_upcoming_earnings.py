@@ -39,6 +39,14 @@ if sys.platform == "win32":
     except Exception:
         pass
 
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 load_dotenv()
 
 # skill-stock-fiscal-quarter-resolve is deployed as a sibling skill folder

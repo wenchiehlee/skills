@@ -10,6 +10,14 @@ import time
 from dotenv import load_dotenv
 from token_env import TokenRotator
 
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 load_dotenv()
 
 # Add parent directory to sys.path to enable self_update imports

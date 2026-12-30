@@ -33,6 +33,14 @@ try:
 except ImportError:
     load_dotenv = None
 
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 try:
     local_env = os.path.join(ROOT, ".env")
     llm_env = os.path.join(LLM_PATH, ".env")

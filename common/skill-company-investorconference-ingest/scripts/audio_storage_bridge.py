@@ -12,6 +12,14 @@ for p in _curr.parents:
         break
 if not _root:
     _root = _curr.parents[3]
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 load_dotenv(_root / ".env")
 
 _REPO           = "wenchiehlee-money/InvestorConference"

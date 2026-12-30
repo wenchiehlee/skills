@@ -9,6 +9,14 @@ import pandas as pd
 from dotenv import load_dotenv
 from fetch_to_csv import fetch_data
 from token_env import TokenRotator
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 load_dotenv()
 COLUMNS=["stock_code","company_name","股利_發放_期間","股利_所屬_期間","股東會_日期","除息_交易日","除息_參考_價","填息_完成日","填息_花費_日數","現金_股利_發放日","除權_交易日","除權_參考_價","填權_完成日","填權_花費_日數","現金股利_盈餘","現金股利_公積","現金股利_合計","股票股利_盈餘","股票股利_公積","股票股利_合計","股利_合計","file_type","source_file","download_success","download_timestamp","process_timestamp","stage1_process_timestamp"]
 def num(v):

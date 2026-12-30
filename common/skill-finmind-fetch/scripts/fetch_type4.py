@@ -16,6 +16,14 @@ from dotenv import load_dotenv
 from fetch_to_csv import fetch_data
 from price_cache import cached_dataset, cached_price
 from token_env import TokenRotator
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 load_dotenv()
 
 COLUMNS = [

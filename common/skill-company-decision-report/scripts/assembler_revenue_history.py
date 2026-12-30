@@ -24,6 +24,14 @@ LLM_PATH = os.path.join(WORKSPACE_ROOT, "llm")
 if LLM_PATH not in sys.path:
     sys.path.append(LLM_PATH)
 
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 try:
     from dotenv import load_dotenv
     local_env = os.path.join(ROOT, ".env")

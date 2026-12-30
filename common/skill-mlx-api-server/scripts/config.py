@@ -9,6 +9,14 @@ from dotenv import load_dotenv
 # production __file__ sits directly next to .env there.
 # Local dev: this file lives at skills/skill-mlx-api-server/scripts/config.py,
 # four levels below the repo root, where the single-source-of-truth .env lives.
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 load_dotenv(Path(__file__).parent / ".env")             # production path
 load_dotenv(Path(__file__).parents[3] / ".env")          # local dev fallback (no-op if above succeeded)
 

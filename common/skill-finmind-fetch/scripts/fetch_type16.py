@@ -244,6 +244,14 @@ def load_header():
 
 
 def main():
+    import sys as _sys
+    _sys.path.append("/app/projects/Secret-Deck/scripts")
+    try:
+        from secret_loader import load_from_secret
+    except ImportError:
+        pass
+    else:
+        load_from_secret()
     load_dotenv()
     parser = argparse.ArgumentParser()
     parser.add_argument("--stock-id", default="2330")

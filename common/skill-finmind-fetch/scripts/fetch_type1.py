@@ -10,6 +10,14 @@ from dotenv import load_dotenv
 from fetch_to_csv import fetch_data
 from price_cache import cached_price
 from token_env import TokenRotator
+import sys as _sys
+_sys.path.append("/app/projects/Secret-Deck/scripts")
+try:
+    from secret_loader import load_from_secret
+except ImportError:
+    pass
+else:
+    load_from_secret()
 load_dotenv()
 COLUMNS=["stock_code","company_name","股利_發放_期間","股利_所屬_期間","現金股利_盈餘","現金股利_公積","現金股利_合計","股票股利_盈餘","股票股利_公積","股票股利_合計","股利_合計","填息_花費_日數","填權_花費_日數","股價_年度","現金殖利率_除息前_價格","現金殖利率_除息前_利率","現金殖利率_年均價_價格","現金殖利率_年均價_利率","現金殖利率_成交價_價格","現金殖利率_成交價_利率","現金殖利率_最高價_價格","現金殖利率_最高價_利率","現金殖利率_最低價_價格","現金殖利率_最低價_利率","file_type","source_file","download_success","download_timestamp","process_timestamp","stage1_process_timestamp"]
 def num(v):
