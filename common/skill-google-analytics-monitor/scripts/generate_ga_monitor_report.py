@@ -616,6 +616,14 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
+    import sys as _sys
+    _sys.path.append("/app/projects/Secret-Deck/scripts")
+    try:
+        from secret_loader import load_from_secret
+    except ImportError:
+        pass
+    else:
+        load_from_secret()
     env = load_env(Path(args.env_file))
 
     property_id = args.property_id or env_value(env, "GOOGLE_ANALYTICS_KEY") or env_value(env, "GA_PROPERTY_ID")

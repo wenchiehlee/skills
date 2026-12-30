@@ -98,6 +98,14 @@ def prompt_for(book: str, item: dict, content: str, part: int, total: int) -> st
 
 def load_project_env() -> None:
     """Load simple KEY=VALUE entries from the repository .env if unset."""
+    import sys as _sys
+    _sys.path.append("/app/projects/Secret-Deck/scripts")
+    try:
+        from secret_loader import load_from_secret
+    except ImportError:
+        pass
+    else:
+        load_from_secret()
     env_path = Path(__file__).resolve().parents[3] / ".env"
     if not env_path.exists():
         return
