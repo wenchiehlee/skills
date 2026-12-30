@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
-from fetch_to_csv import fetch_data
+from fetch_to_csv import fetch_data, utc_timestamp_str
 from price_cache import cached_dataset, cached_price
 from token_env import TokenRotator
 import sys as _sys
@@ -101,7 +101,7 @@ def build(stock_id, name, fin_records, bal_records, prices):
     prices_by_year = price_by_year(prices)
 
     rows = []
-    timestamp = datetime.now().isoformat(timespec="seconds")
+    timestamp = utc_timestamp_str()
     previous_close = np.nan
     previous_eps = np.nan
     for year in sorted(years):

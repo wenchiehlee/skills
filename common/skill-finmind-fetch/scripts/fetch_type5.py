@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
-from fetch_to_csv import fetch_data
+from fetch_to_csv import fetch_data, utc_timestamp_str
 from price_cache import cached_price
 from token_env import TokenRotator
 import sys as _sys
@@ -42,7 +42,7 @@ def build_rows(stock_id, company_name, revenue, prices):
     rev["cum_yoy"]=[(value/cumulative.get((int(y)-1,int(m)))-1)*100 if pd.notna(value) and cumulative.get((int(y)-1,int(m))) not in (None,0) else np.nan for value,y,m in zip(rev.cumulative,rev.year,rev.month)]
     if not px.empty:
         px["date"]=pd.to_datetime(px["date"],errors="coerce"); px=px.dropna(subset=["date"]); px["period"]=px.date.dt.strftime("%Y/%m")
-    rows=[]; timestamp=datetime.now().isoformat(timespec="seconds"); previous_close=np.nan
+    rows=[]; timestamp=utc_timestamp_str(); previous_close=np.nan
     for _,r in rev.iterrows():
         p=px[px.period==r.period].sort_values("date") if not px.empty else pd.DataFrame()
         close=p.iloc[-1].get("close",np.nan) if not p.empty else np.nan

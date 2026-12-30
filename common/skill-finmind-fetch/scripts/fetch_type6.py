@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from dotenv import load_dotenv
-from fetch_to_csv import fetch_data
+from fetch_to_csv import fetch_data, utc_timestamp_str
 from price_cache import cached_dataset, cached_price
 from token_env import TokenRotator
 import sys as _sys
@@ -64,7 +64,7 @@ def build(stock_id, name, shareholding, prices):
     closes = price_by_year(prices)
 
     rows = []
-    timestamp = datetime.now().isoformat(timespec="seconds")
+    timestamp = utc_timestamp_str()
     previous_close = np.nan
     for year, snap in year_end.iterrows():
         close = closes.get(year, np.nan)
