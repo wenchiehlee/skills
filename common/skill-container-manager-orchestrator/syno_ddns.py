@@ -181,6 +181,16 @@ class SynologyDDNSManager:
 
     def fetch_uptimerobot_status(self) -> Dict[str, str]:
         """Fetches latest monitor status mapping from UptimeRobot API."""
+        import sys as _sys
+        from pathlib import Path as _Path
+        _sys.path.extend(str(p / "Secret-Deck" / "scripts")
+                         for p in [*_Path(__file__).resolve().parents, _Path("/app/projects")])
+        try:
+            from secret_loader import load_from_secret
+        except ImportError:
+            pass
+        else:
+            load_from_secret()
         api_key = os.getenv("UPTIMEROBOT_API_KEY")
         if not api_key and os.path.exists(".env"):
             try:
