@@ -1,5 +1,5 @@
 # 本檔案由 scripts/generate_skills_index.py 自動產生，請勿手動編輯。
-generated_at: '2026-12-30'
+generated_at: '2026-12-31'
 skills:
 - name: skill-agent-mission-coordinator
   group: common
@@ -68,7 +68,7 @@ skills:
   source: TAIEX.TW
   repo_count: 1
   updated_at: '2026-09-30'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-company-download-logo
   group: common
   path: common/skill-company-download-logo
@@ -92,7 +92,7 @@ skills:
   source: TAIEX.TW
   repo_count: 1
   updated_at: '2026-09-03'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-company-enrichment-json
   group: common
   path: common/skill-company-enrichment-json
@@ -144,7 +144,7 @@ skills:
   source: https://github.com/wenchiehlee-money/InvestorConference
   repo_count: 1
   updated_at: '2026-08-17'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-company-investorconference-ir-pdf-md
   group: common
   path: common/skill-company-investorconference-ir-pdf-md
@@ -248,7 +248,7 @@ skills:
   source: https://github.com/SpillwaveSolutions/confluence-skill
   repo_count: 1
   updated_at: '2026-11-05'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-container-manager-orchestrator
   group: common
   path: common/skill-container-manager-orchestrator
@@ -265,7 +265,7 @@ skills:
   source: https://github.com/ZhongZheng782/wenchiehlee.quickconnect.to-Container.Manager
   repo_count: 5
   updated_at: '2026-12-06'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-docker-security-coach
   group: common
   path: common/skill-docker-security-coach
@@ -340,7 +340,7 @@ skills:
   source: https://github.com/wenchiehlee-money/Facebook.Fetch
   repo_count: 1
   updated_at: '2026-12-06'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-finmind-fetch
   group: common
   path: common/skill-finmind-fetch
@@ -353,7 +353,7 @@ skills:
   source: https://github.com/wenchiehlee/Python-Actions.FinMind
   repo_count: 2
   updated_at: '2026-10-24'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-goodinfo-fetch
   group: common
   path: common/skill-goodinfo-fetch
@@ -397,7 +397,7 @@ skills:
   source: https://github.com/wenchiehlee/Analytics-Deck
   repo_count: 2
   updated_at: '2026-10-27'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-googlesearch-factsets-fetch
   group: common
   path: common/skill-googlesearch-factsets-fetch
@@ -456,7 +456,7 @@ skills:
   source: https://github.com/wenchiehlee-money/Miz.Fetch
   repo_count: 1
   updated_at: '2026-10-23'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-llm-api-client
   group: common
   path: common/skill-llm-api-client
@@ -469,7 +469,7 @@ skills:
   source: https://github.com/wenchiehlee/llm
   repo_count: 8
   updated_at: '2026-10-11'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-llm-api-server
   group: common
   path: common/skill-llm-api-server
@@ -511,7 +511,7 @@ skills:
   source: https://github.com/wenchiehlee/FamilyHealthyCheck
   repo_count: 6
   updated_at: '2026-12-03'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-mlx-api-client-whisper
   group: common
   path: common/skill-mlx-api-client-whisper
@@ -524,7 +524,7 @@ skills:
   source: https://github.com/wenchiehlee/InvestorConference
   repo_count: 2
   updated_at: '2026-08-30'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-mlx-api-server
   group: common
   path: common/skill-mlx-api-server
@@ -538,7 +538,7 @@ skills:
   source: https://github.com/ZhongZheng782/Mac-mini/tree/main/skills/skill-mlx-api-server/scripts
   repo_count: 1
   updated_at: '2026-10-26'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-mlx-api-server-whisper
   group: common
   path: common/skill-mlx-api-server-whisper
@@ -552,7 +552,7 @@ skills:
   source: https://github.com/ZhongZheng782/Mac-mini/tree/main/skills/skill-mlx-api-server-whisper/scripts
   repo_count: 1
   updated_at: '2026-10-11'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-mops-fetch
   group: common
   path: common/skill-mops-fetch
@@ -641,7 +641,7 @@ skills:
   source: https://learn.microsoft.com/en-us/graph/auth-v2-user
   repo_count: 1
   updated_at: '2026-12-06'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-stock-dynamic-valuation-box
   group: common
   path: common/skill-stock-dynamic-valuation-box
@@ -663,7 +663,7 @@ skills:
   source: https://github.com/wenchiehlee-money/GoogleSheet.Banks
   repo_count: 2
   updated_at: '2026-10-15'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-stock-earnings-calendar-monitor
   group: common
   path: common/skill-stock-earnings-calendar-monitor
@@ -701,7 +701,7 @@ skills:
   source: https://github.com/wenchiehlee-money/InvestorConference
   repo_count: 4
   updated_at: '2026-10-08'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-stock-ma-rsi-bband-macd-peband
   group: common
   path: common/skill-stock-ma-rsi-bband-macd-peband
@@ -715,7 +715,7 @@ skills:
   source: https://github.com/wenchiehlee-money/GoogleSheet.Banks
   repo_count: 3
   updated_at: '2026-10-15'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-stock-market-cost-distribution
   group: common
   path: common/skill-stock-market-cost-distribution
@@ -1093,7 +1093,7 @@ skills:
   source: https://github.com/wenchiehlee/Yahoo.Finance
   repo_count: 1
   updated_at: '2026-08-18'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-youtube-channel-fetch
   group: common
   path: common/skill-youtube-channel-fetch
@@ -1110,7 +1110,7 @@ skills:
   source: https://github.com/ZhongZheng782/YoutubeAudio.Fetch
   repo_count: 1
   updated_at: '2026-09-17'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-youtube-channel-srt-keyframe-extract
   group: common
   path: common/skill-youtube-channel-srt-keyframe-extract
@@ -1123,7 +1123,7 @@ skills:
   source: https://github.com/ZhongZheng782/YoutubeAudio.Fetch
   repo_count: 1
   updated_at: '2026-09-02'
-  revised_at: '2026-12-30'
+  revised_at: '2026-12-31'
 - name: skill-youtube-podcast-feed
   group: common
   path: common/skill-youtube-podcast-feed
